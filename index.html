@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Inkwell. A Blog Landing Page</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="tailwind.config.js"></script>
+
+    <script>
+      const saved = localStorage.getItem("theme");
+      const prefersDark = matchMedia("(prefers-color-scheme: dark)").matches;
+      if (saved === "dark" || (!saved && prefersDark)) {
+        document.documentElement.classList.add("dark");
+      }
+    </script>
+  </head>
+
+  <body class="bg-paper font-sans text-ink antialiased dark:bg-night dark:text-night-ink">
+    <header class="sticky top-0 z-40 border-b border-line bg-paper/90 backdrop-blur dark:border-night-line dark:bg-night/90">
+      <nav  class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 md:px-8">
+        <a href="#home" id="logo" class="font-display text-xl font-bold">
+          Inkwell<span class="text-brand dark:text-brand-light">.</span>
+        </a>
+
+        <ul id="navLinks" class="hidden items-center gap-8 text-sm md:flex">
+          <li><a href="#home" class="hover:text-ink dark:hover:text-night-ink">Home</a></li>
+          <li><a href="#articles" class="hover:text-ink dark:hover:text-night-ink">Articles</a></li>
+          <li><a href="#newsletter" class="hover:text-ink dark:hover:text-night-ink">Newsletter</a></li>
+        </ul>
+
+        <div class="flex items-center gap-2">
+          
+          <button
+            id="themeBtn"
+            type="button"
+            aria-label="Toggle dark mode"
+            class="flex h-10 w-10 items-center justify-center rounded-full border border-line bg-card text-ink hover:bg-brand-soft dark:border-night-line dark:bg-night-card dark:text-night-ink dark:hover:bg-brand-deep"
+          >
+            <span id="moonIcon" class="dark:hidden" aria-hidden="true">🌙</span>
+            <span id="sunIcon" class="hidden dark:block" aria-hidden="true">☀️</span>
+          </button>
+
+          <button
+            id="menuBtn"
+            type="button"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileMenu"
+            class="flex h-10 w-10 items-center justify-center text-2xl md:hidden"
+          >
+            <span id="menuIcon" aria-hidden="true">☰</span>
+          </button>
+        </div>
+      </nav>
+
+      <div id="mobileMenu" hidden class="border-t border-line md:hidden dark:border-night-line">
+        <ul class="mx-auto max-w-6xl px-4 py-2">
+          <li><a href="#home" >Home</a></li>
+          <li><a href="#articles" >Articles</a></li>
+          <li><a href="#newsletter">Newsletter</a></li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section id="home"  class=" md:px-8 md:pt-20">
+        <p class=" font-medium uppercase  text-brand dark:text-brand-light">
+          The Inkwell Journal
+        </p>
+        <h1 id="heroTitle" class="mt-4 max-w-2xl font-display text-4xl font-bold leading-tight md:text-6xl">
+          Stories, ideas and notes from writers who care.
+        </h1>
+        <p class="mt-4 max-w-xl text-muted md:text-lg dark:text-night-muted">
+          Read short articles on design, code and life. Search by title, filter
+          by author and sort the way you like.
+        </p>
+
+        <dl id="stats" class="mt-8 flex gap-6">
+          <div class="flex flex-col-reverse">
+            <dt class="text-xs font-medium text-muted dark:text-night-muted">Articles</dt>
+            <dd id="statArticles" class="font-display text-3xl font-bold ">100</dd>
+          </div>
+          <div class="flex flex-col-reverse">
+            <dt class="text-xs font-medium text-muted dark:text-night-muted">Writers</dt>
+            <dd id="statWriters" class="font-display text-3xl font-bold ">10</dd>
+          </div>
+          <div class="flex flex-col-reverse">
+            <dt class="text-xs font-medium text-muted dark:text-night-muted">New posts</dt>
+            <dd class="font-display text-3xl font-bold ">Weekly</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="articles" aria-labelledby="articlesTitle" class="mx-auto max-w-6xl px-4 pb-16 md:px-8">
+        <h2 id="articlesTitle" class="sr-only">Articles</h2>
+
+        <form
+          id="toolbar"
+          role="search"
+          onsubmit="return false"
+          class="grid gap-3 rounded-card border border-line bg-card p-3 dark:border-night-line dark:bg-night-card md:grid-cols-[1fr_200px_200px]"
+        >
+          <div>
+            <label for="searchInput" class="sr-only">Search articles</label>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search articles..."
+              class="h-11 w-full rounded-lg border border-line bg-paper px-3 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none dark:border-night-line dark:bg-night dark:text-night-ink dark:placeholder:text-night-muted"
+            />
+          </div>
+
+          <div>
+            <label for="authorSelect" class="sr-only">Writer</label>
+            <select
+              id="authorSelect"
+              class="h-11 w-full rounded-lg border border-line bg-paper px-3 text-sm text-ink focus:border-brand focus:outline-none dark:border-night-line dark:bg-night dark:text-night-ink"
+            >
+              <option value="all">All writers</option>
+             
+            </select>
+          </div>
+
+          <div>
+            <label for="sortSelect" class="sr-only">Sort by</label>
+            <select
+              id="sortSelect"
+              class="h-11 w-full rounded-lg border border-line bg-paper px-3 text-sm text-ink focus:border-brand focus:outline-none dark:border-night-line dark:bg-night dark:text-night-ink"
+            >
+              <option value="newest">Newest first</option>
+              <option value="oldest">Oldest first</option>
+              <option value="az">Title A–Z</option>
+              <option value="za">Title Z–A</option>
+            </select>
+          </div>
+        </form>
+
+        <div id="resultLine" class="mt-4 flex items-center justify-between">
+          <p id="resultCount" aria-live="polite" class="text-xs text-muted dark:text-night-muted">
+            Showing 9 of 100 articles
+          </p>
+          <button
+            id="clearFiltersBtn"
+            type="button"
+            hidden
+            class="text-xs font-semibold text-brand hover:underline dark:text-brand-light"
+          >
+            Clear filters
+          </button>
+        </div>
+
+        <div id="cardsGrid" class="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+         
+        </div>
+
+        <div id="emptyState" >
+          <h3 class="font-display">No articles found</h3>
+          
+        </div>
+
+        <div id="errorState">
+          <h3 class="font-display text-xl font-semibold">Something went wrong</h3>
+          
+          <button id="retryBtn" type="button">
+            Try again
+          </button>
+        </div>
+
+        <div id="loadMoreWrap" >
+          <button
+            id="loadMoreBtn"
+            type="button">
+            Load more
+          </button>
+        </div>
+      </section>
+
+      <section id="newsletter" >
+        <div class="rounded-card bg-brand-soft p-8 dark:bg-brand-deep md:p-12">
+          <h2 id="newsletterTitle" >
+            Get one good article every week.
+          </h2>
+          <p class="mt-2 text-sm text-muted dark:text-night-muted">No spam. Leave any time.</p>
+
+          <form id="newsletterForm" >
+            <label for="emailInput" class="sr-only">Email address</label>
+            <input
+              id="emailInput"
+              type="email"
+              placeholder="you@example.com"
+              class="h-12 w-full rounded-full border border-line bg-card px-5 text-sm text-ink placeholder:text-muted focus:border-brand focus:outline-none dark:border-night-line dark:bg-night-card dark:text-night-ink dark:placeholder:text-night-muted sm:max-w-sm"
+            />
+            <button
+              type="submit"
+              class="h-12 rounded-full bg-brand px-6 text-sm font-semibold text-white hover:bg-brand-hover"
+            >
+              Subscribe
+            </button>
+          </form>
+          <p id="newsletterMsg" role="status" class="mt-3 text-sm font-medium"></p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t border-line dark:border-night-line">
+      <div class="mx-auto flex max-w-6xl flex-col gap-2 px-4 py-8 text-xs text-muted md:flex-row md:justify-between md:px-8 dark:text-night-muted">
+        <p>
+          <strong class="font-semibold text-ink dark:text-night-ink">Inkwell.</strong>
+          Built with HTML, Tailwind CSS and JavaScript.
+        </p>
+        <p>Data from JSONPlaceholder</p>
+      </div>
+    </footer>
+
+    <div
+      id="modal"
+      hidden
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      class="fixed inset-0 z-50 overflow-y-auto bg-black/60 p-4"
+    >
+      <div class="relative mx-auto my-8 max-w-2xl overflow-hidden rounded-card bg-card text-ink dark:bg-night-card dark:text-night-ink">
+        <button
+          id="modalClose"
+          type="button"
+          aria-label="Close article"
+          class="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/30 text-white hover:bg-black/50"
+        >
+          <span aria-hidden="true">✕</span>
+        </button>
+
+        <div id="modalCover" class="h-36"></div>
+
+        <div class="p-6 md:p-8">
+          <p id="modalMeta" class="text-xs font-medium text-muted dark:text-night-muted"></p>
+          <h2 id="modalTitle" class="mt-2 font-display text-3xl font-bold leading-tight"></h2>
+          <p id="modalBody" class="mt-4 whitespace-pre-line text-base leading-relaxed"></p>
+
+          <h3 class="mt-8 font-display text-xl font-semibold">Comments</h3>
+          <div id="modalComments" class="mt-4 space-y-3"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
